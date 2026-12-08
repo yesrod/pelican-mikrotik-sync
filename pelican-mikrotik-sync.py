@@ -487,8 +487,8 @@ def __main__():
             #   - template values match
             #   - comment is not correct format
             elif allocation_rule.match(r, exclude=['id', 'comment']):
-                print(f"{str(allocation_rule.protocol).upper()} rule exists for allocation{allocation_rule.comment},\n"
-                      f"  but ID string {MIKROTIK_API_RULE_IDENTIFIER} not present in rule comment {r.comment}\n"
+                print(f"{str(allocation_rule.protocol).upper()} rule exists for allocation {allocation_rule.comment},\n"
+                      f"  but rule comment {r.comment} is not in expected format\n"
                       f"  If you want this rule to be managed by this script, change the comment to {allocation_rule.comment}")
                 found = True
                 break
